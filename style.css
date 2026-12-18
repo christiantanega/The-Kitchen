@@ -1,0 +1,209 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --page: #0c0e0f;
+  --panel: #181b1d;
+  --line: #303437;
+  --text: #f6f7f6;
+  --muted: #abb1b5;
+  --lime: #c1f95b;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.45 "DM Sans", sans-serif }
+::selection { background: var(--lime); color: var(--page) }
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color .16s, border-color .16s, transform .16s }
+  button:enabled:active { transform: scale(.98) }
+}
+button:enabled:hover { border-color: #767e81; background-color: #24292b }
+button:disabled { cursor: not-allowed }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px }
+svg:not(.mini svg) {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+header { border-bottom: 1px solid #242829 }
+.bar, main { width: min(1180px, 91%); margin: auto }
+.bar, .brand, .bookings, .sectionhead, .week, h2, .row, .total, .cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar, .sectionhead, .total, .row { justify-content: space-between }
+.bar { height: 70px }
+.brand {
+  font-size: 23px;
+  font-weight: 1000;
+  font-style: italic;
+  letter-spacing: -.04em;
+  color: inherit;
+  text-decoration: none;
+  gap: 6px;
+}
+.brand svg:first-child { width: 39px; height: 34px; color: var(--lime) }
+.bookings { background: transparent; padding: 9px 16px; font-size: 14px; font-weight: 600; border-color: #414648 }
+.bookings::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21v-2q0-5 8-5t8 5v2'/%3E%3C/svg%3E") center/contain;
+}
+main { padding: 26px 0 56px }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #101b18;
+}
+.hero img {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  width: 78%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 50%;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,#101916 22%,#101916cc 39%, transparent 67%);
+  border: 1px solid #ffffff12;
+  border-radius: inherit;
+}
+.intro { padding: clamp(32px,3.2vw,45px) 4% }
+h1 { font-size: clamp(48px,5vw,70px); letter-spacing: -.04em; line-height: 1.06; margin: 0; font-weight: 780 }
+h1 span, h2 svg, #price { color: var(--lime) }
+.intro p { margin: 10px 0 0; font-size: 16px; color: #c5cdc9 }
+.layout { display: grid; grid-template-columns: minmax(0,2.12fr) minmax(310px,1fr); gap: clamp(26px,3.4vw,50px); margin-top: 32px }
+.controls { display: grid; gap: 30px }
+.sectionhead { margin-bottom: 14px }
+h2 { font-size: 21px; letter-spacing: -.03em; line-height: 1.3; margin: 0; font-weight: 680 }
+h2 b { font-size: 13px; color: var(--lime); background: #222c19; border-radius: 7px; padding: 6px 7px; letter-spacing: 0 }
+.week { font-size: 14px; font-weight: 600; gap: 12px }
+.week button, #close { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px }
+.week button:disabled { color: #6d7375; background: transparent }
+small, .kind, .fine, .row span { color: var(--muted) }
+small { font-size: 13px }
+.days, .courts, .slots { display: grid; gap: 10px }
+.days { grid-template-columns: repeat(7,1fr) }
+.days button { padding: 11px 0; color: var(--muted); font-weight: 550; font-size: 13px }
+.days strong { display: block; color: var(--text); font-size: 23px; font-weight: 670; margin-top: 2px }
+.days [aria-pressed=true], .slots [aria-pressed=true], .cta {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #11170b;
+}
+.days [aria-pressed=true] strong { color: inherit }
+button[aria-pressed=true]:enabled:hover:not(.court), .cta:enabled:hover { background: #d2ff86; border-color: #d2ff86 }
+.courts { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px }
+.court { position: relative; overflow: hidden; text-align: left; border-radius: 13px }
+.court[aria-pressed=true] { border-color: var(--lime); box-shadow: inset 0 0 0 1px var(--lime); background-color: #1a2118 }
+.mini { display: block; background: radial-gradient(ellipse at 50% 100%, var(--bg), transparent 90%); margin: 2px }
+.mini svg { display: block; width: 100%; height: clamp(86px,7.6vw,108px); padding-top: 8px }
+.radio { position: absolute; top: 12px; right: 12px; width: 18px; height: 18px; border: 1px solid #727779; border-radius: 50% }
+[aria-pressed=true] .radio { background: var(--lime); border-color: var(--lime) }
+[aria-pressed=true] .radio::after {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 8px;
+  border: solid var(--page);
+  border-width: 0 2px 2px 0;
+  transform: translate(5px,2px) rotate(45deg);
+}
+.courtinfo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px; padding: 11px 16px 15px }
+.courtinfo strong { font-size: 17px; letter-spacing: -.02em }
+.kind { grid-column: 1/-1; font-size: 13px }
+.rate { font-size: 13px; color: #d2d6d7; font-weight: 550 }
+.slots { grid-template-columns: repeat(5,1fr) }
+.slots button { min-height: 46px; font-weight: 570; font-size: 14px }
+.slots :disabled { background: transparent; text-decoration: line-through; color: #818789; border-color: #242729 }
+aside { align-self: start; position: sticky; top: 20px; min-width: 0 }
+.ticket, dialog { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px,2vw,28px) }
+.ticket h2 { padding-bottom: 20px; border-bottom: 1px solid var(--line) }
+.ticket h2 svg { width: 24px; height: 24px }
+#summary { padding: 22px 0; display: grid; gap: 18px }
+.row { align-items: baseline; font-size: 14px }
+.row strong { font-weight: 570; text-align: right; text-wrap: pretty }
+.total { border-top: 1px dashed #454a4c; padding: 18px 0; font-size: 17px }
+#price { font-size: 28px; letter-spacing: -.03em }
+.cta { width: 100%; height: 50px; justify-content: center; font-weight: 730 }
+.cta:disabled { background: #36402b; color: #c0d4a5; border-color: transparent }
+.fine { text-align: center; font-size: 12px; margin: 14px 0 0 }
+#error, #dialogMessage { color: #ffb6a9 }
+#error:empty, #dialogMessage:empty { display: none }
+dialog { width: min(440px,92%); max-height: 88dvh; color: inherit }
+dialog::backdrop { background: #040609cc }
+#close { float: right }
+dialog h2 { min-height: 34px; padding-right: 10px }
+.receipt { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line) }
+.receipt p { margin: 5px 0 }
+.receipt small { color: var(--lime) }
+.cancel { margin-top: 6px; padding: 10px 14px; font-size: 14px; border-color: #555a5d }
+@media (max-width: 1050px) {
+  .bar, main { width: 94% }
+  .courts, .days, .slots { gap: 7px }
+  .courtinfo { padding: 10px }
+  .courtinfo strong { font-size: 15px }
+  .kind, .rate { font-size: 12px }
+}
+@media (max-width: 880px) {
+  .layout { grid-template-columns: minmax(0,1fr) }
+  aside { position: static }
+  .bar, main { width: 92% }
+  .hero img { width: 72% }
+}
+@media (max-width: 620px) {
+  .bar { height: 60px }
+  .brand { font-size: 18px; gap: 3px }
+  .brand svg:first-child { width: 30px }
+  .bookings { padding: 9px 10px; font-size: 12px; gap: 6px }
+  main { padding: 16px 0 30px }
+  .intro { padding: 26px 5% }
+  h1 { font-size: 8vw }
+  .intro p { font-size: 13px; width: 55%; margin-top: 7px }
+  .hero img { width: 69%; object-position: 70% 50% }
+  .hero::after { background: linear-gradient(90deg,#101916 31%,#101916bc 50%,transparent 69%) }
+  .layout { margin-top: 21px }
+  .controls { gap: 24px }
+  .sectionhead { margin-bottom: 12px; flex-wrap: wrap; gap: 5px }
+  h2 { font-size: 18px; gap: 7px }
+  h2 b { font-size: 11px; padding: 5px 6px }
+  .week { font-size: 12px; gap: 7px }
+  small { font-size: 12px }
+  .days { gap: 4px }
+  .days button { font-size: 11px; padding: 9px 0; border-radius: 8px }
+  .days strong { font-size: 18px }
+  .courts { grid-template-columns: 1fr }
+  .court { display: flex; align-items: center }
+  .mini { width: 28%; flex: none }
+  .mini svg { height: 66px; padding: 0 }
+  .courtinfo { flex: 1; padding-right: 40px }
+  .radio { top: calc(50% - 9px) }
+  .slots { grid-template-columns: repeat(3,1fr) }
+  .slots button { font-size: 13px }
+}

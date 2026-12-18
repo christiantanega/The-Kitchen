@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0e0f">
+  <title>The Kitchen | Court reservations</title>
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="./" aria-label="The Kitchen home">
+        <svg width="40" height="34" viewBox="0 0 43 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 30 13 5h11L12 30zm16 0L29 5h11L28 30z"/></svg>
+        THE KITCHEN
+      </a>
+      <button class="bookings" id="openBookings">Demo sign in</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="banner.webp" alt="" fetchpriority="high">
+      <div class="intro">
+        <h1>Book a court<span>.</span></h1>
+        <p>Pick your court, find a time, and get out there.</p>
+      </div>
+    </section>
+    <div class="layout">
+      <div class="controls">
+        <section>
+          <div class="sectionhead">
+            <h2><b>01</b> Select a date</h2>
+            <div class="week">
+              <button id="prev" aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+              <span id="month" aria-live="polite"></span>
+              <button id="next" aria-label="Next week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div id="days" class="days"></div>
+        </section>
+        <section>
+          <div class="sectionhead"><h2><b>02</b> Choose a court</h2><small>3 courts</small></div>
+          <div id="courts" class="courts"></div>
+        </section>
+        <section>
+          <div class="sectionhead"><h2><b>03</b> Pick times</h2><small>60-minute sessions</small></div>
+          <div id="slots" class="slots"></div>
+        </section>
+      </div>
+      <aside aria-labelledby="summaryTitle">
+        <div class="ticket">
+          <h2 id="summaryTitle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></svg>
+            Booking summary
+          </h2>
+          <div id="summary" aria-live="polite"></div>
+          <div class="total"><strong>Total</strong><strong id="price" aria-live="polite"></strong></div>
+          <button id="confirm" class="cta" disabled>
+            <span id="confirmLabel">Sign in to book</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </button>
+          <p class="fine" id="accountNote" role="status">Demo account only. No password needed.</p>
+          <p role="alert" id="error"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="dialogTitle">
+    <button id="close" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogMessage" role="status"></p>
+    <div id="dialogBody"></div>
+  </dialog>
+</body>
+</html>
